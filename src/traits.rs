@@ -59,9 +59,7 @@ pub trait CollectionBase {
     /// Detects whether a collection is empty. This is O(1) for every
     /// implementation.
     #[inline]
-    fn is_empty(&self) -> bool {
-        self.item_count() == 0
-    }
+    fn is_empty(&self) -> bool { self.item_count() == 0 }
 
     /// Appends or inserts an element into the collection.
     ///
@@ -130,9 +128,7 @@ pub trait CollectionAlloc: CollectionBase + Extend<Self::Item> + Sized {
     fn with_capacity_in(capacity: usize, allocator: Self::Allocator) -> Self;
 
     /// Creates an empty collection with the given allocator.
-    fn new_in(allocator: Self::Allocator) -> Self {
-        Self::with_capacity_in(0, allocator)
-    }
+    fn new_in(allocator: Self::Allocator) -> Self { Self::with_capacity_in(0, allocator) }
 
     /// Returns a reference to the collection's allocator.
     fn allocator(&self) -> &Self::Allocator;
@@ -208,14 +204,10 @@ pub trait CollectionMap: CollectionBase<Item = (Self::Key, Self::Value)> {
     fn iter(&self) -> impl Iterator<Item = (&Self::Key, &Self::Value)>;
 
     /// Returns an iterator over the keys.
-    fn keys(&self) -> impl Iterator<Item = &Self::Key> {
-        self.iter().map(|(key, _)| key)
-    }
+    fn keys(&self) -> impl Iterator<Item = &Self::Key> { self.iter().map(|(key, _)| key) }
 
     /// Returns an iterator over the values.
-    fn values(&self) -> impl Iterator<Item = &Self::Value> {
-        self.iter().map(|(_, value)| value)
-    }
+    fn values(&self) -> impl Iterator<Item = &Self::Value> { self.iter().map(|(_, value)| value) }
 
     /// Returns iterator over keys and mutable values.
     fn iter_mut(&mut self) -> impl Iterator<Item = (&Self::Key, &mut Self::Value)>;
@@ -271,8 +263,7 @@ pub trait CollectionSet: CollectionBase {
 pub trait CollectionEntry: CollectionMap {
     /// Native entry type used for in-place map operations.
     type Entry<'a>: MapEntry<'a, Key = Self::Key, Value = Self::Value>
-    where
-        Self: 'a;
+    where Self: 'a;
 
     /// Gets the given key's corresponding entry in the map for in-place
     /// manipulation.
@@ -297,8 +288,7 @@ pub trait MapEntry<'a>: Sized {
 
     /// Inserts the default value if the entry is vacant.
     fn or_default(self) -> &'a mut Self::Value
-    where
-        Self::Value: Default;
+    where Self::Value: Default;
 
     /// Applies `f` to the value if the entry is occupied.
     fn and_modify<F: FnOnce(&mut Self::Value)>(self, f: F) -> Self;

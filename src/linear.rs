@@ -30,57 +30,39 @@ impl CollectionBase for String {
     type Item = char;
 
     #[inline]
-    fn item_count(&self) -> usize {
-        self.chars().count()
-    }
+    fn item_count(&self) -> usize { self.chars().count() }
 
     #[inline]
-    fn is_empty(&self) -> bool {
-        String::is_empty(self)
-    }
+    fn is_empty(&self) -> bool { String::is_empty(self) }
 
     #[inline]
-    fn push(&mut self, elem: Self::Item) {
-        String::push(self, elem)
-    }
+    fn push(&mut self, elem: Self::Item) { String::push(self, elem) }
 
     #[inline]
-    fn clear(&mut self) {
-        String::clear(self)
-    }
+    fn clear(&mut self) { String::clear(self) }
 }
 
 impl CollectionBytes for String {
     #[inline]
-    fn byte_len(&self) -> usize {
-        String::len(self)
-    }
+    fn byte_len(&self) -> usize { String::len(self) }
 
     #[inline]
-    fn item_byte_len(item: &Self::Item) -> usize {
-        item.len_utf8()
-    }
+    fn item_byte_len(item: &Self::Item) -> usize { item.len_utf8() }
 }
 
 impl Collection for String {
     #[inline]
-    fn with_capacity(capacity: usize) -> Self {
-        String::with_capacity(capacity)
-    }
+    fn with_capacity(capacity: usize) -> Self { String::with_capacity(capacity) }
 }
 
 impl CollectionCapacity for String {
     type ReserveError = alloc::collections::TryReserveError;
 
     #[inline]
-    fn capacity(&self) -> usize {
-        String::capacity(self)
-    }
+    fn capacity(&self) -> usize { String::capacity(self) }
 
     #[inline]
-    fn reserve(&mut self, additional: usize) {
-        String::reserve(self, additional)
-    }
+    fn reserve(&mut self, additional: usize) { String::reserve(self, additional) }
 
     #[inline]
     fn try_reserve(&mut self, additional: usize) -> Result<(), Self::ReserveError> {
@@ -100,23 +82,15 @@ impl CollectionCapacity for String {
 impl<T, A: Allocator> CollectionBase for Vec<T, A> {
     type Item = T;
 
-    fn item_count(&self) -> usize {
-        Vec::len(self)
-    }
+    fn item_count(&self) -> usize { Vec::len(self) }
 
-    fn push(&mut self, elem: Self::Item) {
-        Vec::push(self, elem)
-    }
+    fn push(&mut self, elem: Self::Item) { Vec::push(self, elem) }
 
-    fn clear(&mut self) {
-        Vec::clear(self)
-    }
+    fn clear(&mut self) { Vec::clear(self) }
 }
 
 impl<T> Collection for Vec<T> {
-    fn with_capacity(capacity: usize) -> Self {
-        Vec::with_capacity(capacity)
-    }
+    fn with_capacity(capacity: usize) -> Self { Vec::with_capacity(capacity) }
 }
 
 impl<T, A: Allocator> CollectionAlloc for Vec<T, A> {
@@ -126,21 +100,15 @@ impl<T, A: Allocator> CollectionAlloc for Vec<T, A> {
         Vec::with_capacity_in(capacity, allocator)
     }
 
-    fn allocator(&self) -> &Self::Allocator {
-        Vec::allocator(self)
-    }
+    fn allocator(&self) -> &Self::Allocator { Vec::allocator(self) }
 }
 
 impl<T, A: Allocator> CollectionCapacity for Vec<T, A> {
     type ReserveError = alloc::collections::TryReserveError;
 
-    fn capacity(&self) -> usize {
-        Vec::capacity(self)
-    }
+    fn capacity(&self) -> usize { Vec::capacity(self) }
 
-    fn reserve(&mut self, additional: usize) {
-        Vec::reserve(self, additional)
-    }
+    fn reserve(&mut self, additional: usize) { Vec::reserve(self, additional) }
 
     fn try_reserve(&mut self, additional: usize) -> Result<(), Self::ReserveError> {
         Vec::try_reserve(self, additional)
@@ -148,47 +116,31 @@ impl<T, A: Allocator> CollectionCapacity for Vec<T, A> {
 }
 
 impl<A: Allocator> CollectionBytes for Vec<u8, A> {
-    fn byte_len(&self) -> usize {
-        Vec::len(self)
-    }
+    fn byte_len(&self) -> usize { Vec::len(self) }
 
-    fn item_byte_len(_item: &Self::Item) -> usize {
-        1
-    }
+    fn item_byte_len(_item: &Self::Item) -> usize { 1 }
 }
 
 impl<T> CollectionBase for VecDeque<T> {
     type Item = T;
 
-    fn item_count(&self) -> usize {
-        VecDeque::len(self)
-    }
+    fn item_count(&self) -> usize { VecDeque::len(self) }
 
-    fn push(&mut self, elem: Self::Item) {
-        VecDeque::push_back(self, elem)
-    }
+    fn push(&mut self, elem: Self::Item) { VecDeque::push_back(self, elem) }
 
-    fn clear(&mut self) {
-        VecDeque::clear(self)
-    }
+    fn clear(&mut self) { VecDeque::clear(self) }
 }
 
 impl<T> Collection for VecDeque<T> {
-    fn with_capacity(capacity: usize) -> Self {
-        VecDeque::with_capacity(capacity)
-    }
+    fn with_capacity(capacity: usize) -> Self { VecDeque::with_capacity(capacity) }
 }
 
 impl<T> CollectionCapacity for VecDeque<T> {
     type ReserveError = alloc::collections::TryReserveError;
 
-    fn capacity(&self) -> usize {
-        VecDeque::capacity(self)
-    }
+    fn capacity(&self) -> usize { VecDeque::capacity(self) }
 
-    fn reserve(&mut self, additional: usize) {
-        VecDeque::reserve(self, additional)
-    }
+    fn reserve(&mut self, additional: usize) { VecDeque::reserve(self, additional) }
 
     fn try_reserve(&mut self, additional: usize) -> Result<(), Self::ReserveError> {
         VecDeque::try_reserve(self, additional)
@@ -198,21 +150,13 @@ impl<T> CollectionCapacity for VecDeque<T> {
 impl<T> CollectionBase for LinkedList<T> {
     type Item = T;
 
-    fn item_count(&self) -> usize {
-        LinkedList::len(self)
-    }
+    fn item_count(&self) -> usize { LinkedList::len(self) }
 
-    fn push(&mut self, elem: Self::Item) {
-        LinkedList::push_back(self, elem)
-    }
+    fn push(&mut self, elem: Self::Item) { LinkedList::push_back(self, elem) }
 
-    fn clear(&mut self) {
-        LinkedList::clear(self)
-    }
+    fn clear(&mut self) { LinkedList::clear(self) }
 }
 
 impl<T> Collection for LinkedList<T> {
-    fn with_capacity(_capacity: usize) -> Self {
-        LinkedList::new()
-    }
+    fn with_capacity(_capacity: usize) -> Self { LinkedList::new() }
 }

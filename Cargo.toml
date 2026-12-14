@@ -22,7 +22,7 @@ indexmap = { version = "2.14.2", default-features = false, optional = true }
 # Keep allocator-api2 on hashbrown's 0.2 line; `nightly` re-exports core::alloc.
 allocator-api2 = { version = "0.2.9", default-features = false, features = ["alloc", "nightly"], optional = true }
 hashbrown = { version = "0.17.1", default-features = false, features = ["default-hasher", "allocator-api2"], optional = true }
-heapless = { version = "0.9.3", default-features = false, optional = true }
+heapless = { version = "0.9.4", default-features = false, optional = true }
 
 [features]
 default = ["std"]

@@ -32,17 +32,11 @@ use super::{
 impl<T: Eq + Hash, S: BuildHasher, A: Allocator> CollectionBase for HashSet<T, S, A> {
     type Item = T;
 
-    fn item_count(&self) -> usize {
-        HashSet::len(self)
-    }
+    fn item_count(&self) -> usize { HashSet::len(self) }
 
-    fn push(&mut self, elem: Self::Item) {
-        HashSet::insert(self, elem);
-    }
+    fn push(&mut self, elem: Self::Item) { HashSet::insert(self, elem); }
 
-    fn clear(&mut self) {
-        HashSet::clear(self)
-    }
+    fn clear(&mut self) { HashSet::clear(self) }
 }
 
 impl<T: Eq + Hash, S: BuildHasher + Default> Collection for HashSet<T, S> {
@@ -52,49 +46,29 @@ impl<T: Eq + Hash, S: BuildHasher + Default> Collection for HashSet<T, S> {
 }
 
 impl<T: Eq + Hash, S: BuildHasher, A: Allocator> CollectionSet for HashSet<T, S, A> {
-    fn contains(&self, item: &Self::Item) -> bool {
-        HashSet::contains(self, item)
-    }
+    fn contains(&self, item: &Self::Item) -> bool { HashSet::contains(self, item) }
 
-    fn get(&self, item: &Self::Item) -> Option<&Self::Item> {
-        HashSet::get(self, item)
-    }
+    fn get(&self, item: &Self::Item) -> Option<&Self::Item> { HashSet::get(self, item) }
 
-    fn iter(&self) -> impl Iterator<Item = &Self::Item> {
-        HashSet::iter(self)
-    }
+    fn iter(&self) -> impl Iterator<Item = &Self::Item> { HashSet::iter(self) }
 
-    fn insert(&mut self, item: Self::Item) -> bool {
-        HashSet::insert(self, item)
-    }
+    fn insert(&mut self, item: Self::Item) -> bool { HashSet::insert(self, item) }
 
-    fn replace(&mut self, item: Self::Item) -> Option<Self::Item> {
-        HashSet::replace(self, item)
-    }
+    fn replace(&mut self, item: Self::Item) -> Option<Self::Item> { HashSet::replace(self, item) }
 
-    fn remove(&mut self, item: &Self::Item) -> bool {
-        HashSet::remove(self, item)
-    }
+    fn remove(&mut self, item: &Self::Item) -> bool { HashSet::remove(self, item) }
 
-    fn take(&mut self, item: &Self::Item) -> Option<Self::Item> {
-        HashSet::take(self, item)
-    }
+    fn take(&mut self, item: &Self::Item) -> Option<Self::Item> { HashSet::take(self, item) }
 
-    fn retain(&mut self, f: impl FnMut(&Self::Item) -> bool) {
-        HashSet::retain(self, f)
-    }
+    fn retain(&mut self, f: impl FnMut(&Self::Item) -> bool) { HashSet::retain(self, f) }
 }
 
 impl<T: Eq + Hash, S: BuildHasher, A: Allocator> CollectionCapacity for HashSet<T, S, A> {
     type ReserveError = hashbrown::TryReserveError;
 
-    fn capacity(&self) -> usize {
-        HashSet::capacity(self)
-    }
+    fn capacity(&self) -> usize { HashSet::capacity(self) }
 
-    fn reserve(&mut self, additional: usize) {
-        HashSet::reserve(self, additional)
-    }
+    fn reserve(&mut self, additional: usize) { HashSet::reserve(self, additional) }
 
     fn try_reserve(&mut self, additional: usize) -> Result<(), Self::ReserveError> {
         HashSet::try_reserve(self, additional)
@@ -108,25 +82,17 @@ impl<T: Eq + Hash, S: BuildHasher + Default, A: Allocator> CollectionAlloc for H
         HashSet::with_capacity_and_hasher_in(capacity, S::default(), allocator)
     }
 
-    fn allocator(&self) -> &Self::Allocator {
-        HashSet::allocator(self)
-    }
+    fn allocator(&self) -> &Self::Allocator { HashSet::allocator(self) }
 }
 
 impl<K: Eq + Hash, V, S: BuildHasher, A: Allocator> CollectionBase for HashMap<K, V, S, A> {
     type Item = (K, V);
 
-    fn item_count(&self) -> usize {
-        HashMap::len(self)
-    }
+    fn item_count(&self) -> usize { HashMap::len(self) }
 
-    fn push(&mut self, elem: Self::Item) {
-        HashMap::insert(self, elem.0, elem.1);
-    }
+    fn push(&mut self, elem: Self::Item) { HashMap::insert(self, elem.0, elem.1); }
 
-    fn clear(&mut self) {
-        HashMap::clear(self)
-    }
+    fn clear(&mut self) { HashMap::clear(self) }
 }
 
 impl<K: Eq + Hash, V, S: BuildHasher + Default> Collection for HashMap<K, V, S> {
@@ -139,61 +105,41 @@ impl<K: Eq + Hash, V, S: BuildHasher, A: Allocator> CollectionMap for HashMap<K,
     type Key = K;
     type Value = V;
 
-    fn contains_key(&self, key: &Self::Key) -> bool {
-        HashMap::contains_key(self, key)
-    }
+    fn contains_key(&self, key: &Self::Key) -> bool { HashMap::contains_key(self, key) }
 
-    fn get(&self, key: &Self::Key) -> Option<&Self::Value> {
-        HashMap::get(self, key)
-    }
+    fn get(&self, key: &Self::Key) -> Option<&Self::Value> { HashMap::get(self, key) }
 
     fn get_mut(&mut self, key: &Self::Key) -> Option<&mut Self::Value> {
         HashMap::get_mut(self, key)
     }
 
-    fn iter(&self) -> impl Iterator<Item = (&Self::Key, &Self::Value)> {
-        HashMap::iter(self)
-    }
+    fn iter(&self) -> impl Iterator<Item = (&Self::Key, &Self::Value)> { HashMap::iter(self) }
 
-    fn keys(&self) -> impl Iterator<Item = &Self::Key> {
-        HashMap::keys(self)
-    }
+    fn keys(&self) -> impl Iterator<Item = &Self::Key> { HashMap::keys(self) }
 
-    fn values(&self) -> impl Iterator<Item = &Self::Value> {
-        HashMap::values(self)
-    }
+    fn values(&self) -> impl Iterator<Item = &Self::Value> { HashMap::values(self) }
 
     fn iter_mut(&mut self) -> impl Iterator<Item = (&Self::Key, &mut Self::Value)> {
         HashMap::iter_mut(self)
     }
 
-    fn values_mut(&mut self) -> impl Iterator<Item = &mut Self::Value> {
-        HashMap::values_mut(self)
-    }
+    fn values_mut(&mut self) -> impl Iterator<Item = &mut Self::Value> { HashMap::values_mut(self) }
 
     fn insert(&mut self, key: Self::Key, value: Self::Value) -> Option<Self::Value> {
         HashMap::insert(self, key, value)
     }
 
-    fn remove(&mut self, key: &Self::Key) -> Option<Self::Value> {
-        HashMap::remove(self, key)
-    }
+    fn remove(&mut self, key: &Self::Key) -> Option<Self::Value> { HashMap::remove(self, key) }
 
-    fn retain(&mut self, f: impl FnMut(&K, &mut V) -> bool) {
-        HashMap::retain(self, f)
-    }
+    fn retain(&mut self, f: impl FnMut(&K, &mut V) -> bool) { HashMap::retain(self, f) }
 }
 
 impl<K: Eq + Hash, V, S: BuildHasher, A: Allocator> CollectionCapacity for HashMap<K, V, S, A> {
     type ReserveError = hashbrown::TryReserveError;
 
-    fn capacity(&self) -> usize {
-        HashMap::capacity(self)
-    }
+    fn capacity(&self) -> usize { HashMap::capacity(self) }
 
-    fn reserve(&mut self, additional: usize) {
-        HashMap::reserve(self, additional)
-    }
+    fn reserve(&mut self, additional: usize) { HashMap::reserve(self, additional) }
 
     fn try_reserve(&mut self, additional: usize) -> Result<(), Self::ReserveError> {
         HashMap::try_reserve(self, additional)
@@ -209,9 +155,7 @@ impl<K: Eq + Hash, V, S: BuildHasher + Default, A: Allocator> CollectionAlloc
         HashMap::with_capacity_and_hasher_in(capacity, S::default(), allocator)
     }
 
-    fn allocator(&self) -> &Self::Allocator {
-        HashMap::allocator(self)
-    }
+    fn allocator(&self) -> &Self::Allocator { HashMap::allocator(self) }
 }
 
 impl<K: Eq + Hash, V, S: BuildHasher, A: Allocator> CollectionEntry for HashMap<K, V, S, A> {
@@ -223,9 +167,7 @@ impl<K: Eq + Hash, V, S: BuildHasher, A: Allocator> CollectionEntry for HashMap<
         S: 'a,
         A: 'a;
 
-    fn entry(&mut self, key: Self::Key) -> Self::Entry<'_> {
-        HashMap::entry(self, key)
-    }
+    fn entry(&mut self, key: Self::Key) -> Self::Entry<'_> { HashMap::entry(self, key) }
 }
 
 impl<'a, K: Hash + 'a, V: 'a, S: BuildHasher + 'a, A: Allocator + 'a> MapEntry<'a>
@@ -234,9 +176,7 @@ impl<'a, K: Hash + 'a, V: 'a, S: BuildHasher + 'a, A: Allocator + 'a> MapEntry<'
     type Key = K;
     type Value = V;
 
-    fn key(&self) -> &Self::Key {
-        hash_map::Entry::key(self)
-    }
+    fn key(&self) -> &Self::Key { hash_map::Entry::key(self) }
 
     fn or_insert(self, default: Self::Value) -> &'a mut Self::Value {
         hash_map::Entry::or_insert(self, default)
@@ -247,9 +187,7 @@ impl<'a, K: Hash + 'a, V: 'a, S: BuildHasher + 'a, A: Allocator + 'a> MapEntry<'
     }
 
     fn or_default(self) -> &'a mut Self::Value
-    where
-        Self::Value: Default,
-    {
+    where Self::Value: Default {
         hash_map::Entry::or_default(self)
     }
 

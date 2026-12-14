@@ -36,9 +36,7 @@ use super::{
 #[cold]
 #[inline(never)]
 #[track_caller]
-fn capacity_exceeded() -> ! {
-    panic!("fixed-capacity collection is full")
-}
+fn capacity_exceeded() -> ! { panic!("fixed-capacity collection is full") }
 
 /// Checks whether `additional` more storage units fit into the capacity.
 fn check_room(len: usize, capacity: usize, additional: usize) -> Result<(), CapacityError> {
@@ -51,9 +49,7 @@ fn check_room(len: usize, capacity: usize, additional: usize) -> Result<(), Capa
 impl<T, LenT: LenType, const N: usize> CollectionBase for Vec<T, N, LenT> {
     type Item = T;
 
-    fn item_count(&self) -> usize {
-        self.as_slice().len()
-    }
+    fn item_count(&self) -> usize { self.as_slice().len() }
 
     #[track_caller]
     fn push(&mut self, elem: Self::Item) {
@@ -62,34 +58,24 @@ impl<T, LenT: LenType, const N: usize> CollectionBase for Vec<T, N, LenT> {
         }
     }
 
-    fn clear(&mut self) {
-        Vec::clear(self)
-    }
+    fn clear(&mut self) { Vec::clear(self) }
 }
 
 impl<LenT: LenType, const N: usize> CollectionBytes for Vec<u8, N, LenT> {
-    fn byte_len(&self) -> usize {
-        self.as_slice().len()
-    }
+    fn byte_len(&self) -> usize { self.as_slice().len() }
 
-    fn item_byte_len(_item: &Self::Item) -> usize {
-        1
-    }
+    fn item_byte_len(_item: &Self::Item) -> usize { 1 }
 }
 
 impl<T, LenT: LenType, const N: usize> Collection for Vec<T, N, LenT> {
     /// The capacity is fixed by the type, so this argument is ignored.
-    fn with_capacity(_capacity: usize) -> Self {
-        Vec::new()
-    }
+    fn with_capacity(_capacity: usize) -> Self { Vec::new() }
 }
 
 impl<T, LenT: LenType, const N: usize> CollectionCapacity for Vec<T, N, LenT> {
     type ReserveError = CapacityError;
 
-    fn capacity(&self) -> usize {
-        Vec::capacity(self)
-    }
+    fn capacity(&self) -> usize { Vec::capacity(self) }
 
     #[track_caller]
     fn reserve(&mut self, additional: usize) {
@@ -102,21 +88,15 @@ impl<T, LenT: LenType, const N: usize> CollectionCapacity for Vec<T, N, LenT> {
         check_room(self.as_slice().len(), Vec::capacity(self), additional)
     }
 
-    fn try_push(&mut self, elem: Self::Item) -> Result<(), Self::Item> {
-        Vec::push(self, elem)
-    }
+    fn try_push(&mut self, elem: Self::Item) -> Result<(), Self::Item> { Vec::push(self, elem) }
 }
 
 impl<LenT: LenType, const N: usize> CollectionBase for String<N, LenT> {
     type Item = char;
 
-    fn item_count(&self) -> usize {
-        self.as_str().chars().count()
-    }
+    fn item_count(&self) -> usize { self.as_str().chars().count() }
 
-    fn is_empty(&self) -> bool {
-        self.as_str().is_empty()
-    }
+    fn is_empty(&self) -> bool { self.as_str().is_empty() }
 
     #[track_caller]
     fn push(&mut self, elem: Self::Item) {
@@ -125,27 +105,19 @@ impl<LenT: LenType, const N: usize> CollectionBase for String<N, LenT> {
         }
     }
 
-    fn clear(&mut self) {
-        String::clear(self)
-    }
+    fn clear(&mut self) { String::clear(self) }
 }
 
 impl<LenT: LenType, const N: usize> CollectionBytes for String<N, LenT> {
-    fn byte_len(&self) -> usize {
-        self.as_str().len()
-    }
+    fn byte_len(&self) -> usize { self.as_str().len() }
 
-    fn item_byte_len(item: &Self::Item) -> usize {
-        item.len_utf8()
-    }
+    fn item_byte_len(item: &Self::Item) -> usize { item.len_utf8() }
 }
 
 impl<LenT: LenType, const N: usize> CollectionCapacity for String<N, LenT> {
     type ReserveError = CapacityError;
 
-    fn capacity(&self) -> usize {
-        String::capacity(self)
-    }
+    fn capacity(&self) -> usize { String::capacity(self) }
 
     #[track_caller]
     fn reserve(&mut self, additional: usize) {
@@ -166,9 +138,7 @@ impl<LenT: LenType, const N: usize> CollectionCapacity for String<N, LenT> {
 impl<T, const N: usize> CollectionBase for Deque<T, N> {
     type Item = T;
 
-    fn item_count(&self) -> usize {
-        Deque::len(self)
-    }
+    fn item_count(&self) -> usize { Deque::len(self) }
 
     #[track_caller]
     fn push(&mut self, elem: Self::Item) {
@@ -177,17 +147,13 @@ impl<T, const N: usize> CollectionBase for Deque<T, N> {
         }
     }
 
-    fn clear(&mut self) {
-        Deque::clear(self)
-    }
+    fn clear(&mut self) { Deque::clear(self) }
 }
 
 impl<T, const N: usize> CollectionCapacity for Deque<T, N> {
     type ReserveError = CapacityError;
 
-    fn capacity(&self) -> usize {
-        Deque::capacity(self)
-    }
+    fn capacity(&self) -> usize { Deque::capacity(self) }
 
     #[track_caller]
     fn reserve(&mut self, additional: usize) {
@@ -208,9 +174,7 @@ impl<T, const N: usize> CollectionCapacity for Deque<T, N> {
 impl<T: Ord, K: Kind, const N: usize> CollectionBase for BinaryHeap<T, K, N> {
     type Item = T;
 
-    fn item_count(&self) -> usize {
-        BinaryHeap::len(self)
-    }
+    fn item_count(&self) -> usize { BinaryHeap::len(self) }
 
     #[track_caller]
     fn push(&mut self, elem: Self::Item) {
@@ -219,37 +183,23 @@ impl<T: Ord, K: Kind, const N: usize> CollectionBase for BinaryHeap<T, K, N> {
         }
     }
 
-    fn clear(&mut self) {
-        BinaryHeap::clear(self)
-    }
+    fn clear(&mut self) { BinaryHeap::clear(self) }
 }
 
 impl<T: Ord, K: Kind, const N: usize> CollectionCapacity for BinaryHeap<T, K, N> {
     type ReserveError = CapacityError;
 
-    fn capacity(&self) -> usize {
-        BinaryHeap::capacity(self)
-    }
+    fn capacity(&self) -> usize { BinaryHeap::capacity(self) }
 
     #[track_caller]
     fn reserve(&mut self, additional: usize) {
-        if check_room(
-            BinaryHeap::len(self),
-            BinaryHeap::capacity(self),
-            additional,
-        )
-        .is_err()
-        {
+        if check_room(BinaryHeap::len(self), BinaryHeap::capacity(self), additional).is_err() {
             capacity_exceeded()
         }
     }
 
     fn try_reserve(&mut self, additional: usize) -> Result<(), Self::ReserveError> {
-        check_room(
-            BinaryHeap::len(self),
-            BinaryHeap::capacity(self),
-            additional,
-        )
+        check_room(BinaryHeap::len(self), BinaryHeap::capacity(self), additional)
     }
 
     fn try_push(&mut self, elem: Self::Item) -> Result<(), Self::Item> {
@@ -260,9 +210,7 @@ impl<T: Ord, K: Kind, const N: usize> CollectionCapacity for BinaryHeap<T, K, N>
 impl<T: Eq + Hash, S: BuildHasher, const N: usize> CollectionBase for IndexSet<T, S, N> {
     type Item = T;
 
-    fn item_count(&self) -> usize {
-        IndexSet::len(self)
-    }
+    fn item_count(&self) -> usize { IndexSet::len(self) }
 
     #[track_caller]
     fn push(&mut self, elem: Self::Item) {
@@ -271,24 +219,18 @@ impl<T: Eq + Hash, S: BuildHasher, const N: usize> CollectionBase for IndexSet<T
         }
     }
 
-    fn clear(&mut self) {
-        IndexSet::clear(self)
-    }
+    fn clear(&mut self) { IndexSet::clear(self) }
 }
 
 impl<T: Eq + Hash, S: BuildHasher + Default, const N: usize> Collection for IndexSet<T, S, N> {
     /// The capacity is fixed by the type, so this argument is ignored.
-    fn with_capacity(_capacity: usize) -> Self {
-        IndexSet::default()
-    }
+    fn with_capacity(_capacity: usize) -> Self { IndexSet::default() }
 }
 
 impl<T: Eq + Hash, S: BuildHasher, const N: usize> CollectionCapacity for IndexSet<T, S, N> {
     type ReserveError = CapacityError;
 
-    fn capacity(&self) -> usize {
-        IndexSet::capacity(self)
-    }
+    fn capacity(&self) -> usize { IndexSet::capacity(self) }
 
     #[track_caller]
     fn reserve(&mut self, additional: usize) {
@@ -309,9 +251,7 @@ impl<T: Eq + Hash, S: BuildHasher, const N: usize> CollectionCapacity for IndexS
 impl<K: Eq + Hash, V, S: BuildHasher, const N: usize> CollectionBase for IndexMap<K, V, S, N> {
     type Item = (K, V);
 
-    fn item_count(&self) -> usize {
-        IndexMap::len(self)
-    }
+    fn item_count(&self) -> usize { IndexMap::len(self) }
 
     #[track_caller]
     fn push(&mut self, elem: Self::Item) {
@@ -320,26 +260,20 @@ impl<K: Eq + Hash, V, S: BuildHasher, const N: usize> CollectionBase for IndexMa
         }
     }
 
-    fn clear(&mut self) {
-        IndexMap::clear(self)
-    }
+    fn clear(&mut self) { IndexMap::clear(self) }
 }
 
 impl<K: Eq + Hash, V, S: BuildHasher + Default, const N: usize> Collection
     for IndexMap<K, V, S, N>
 {
     /// The capacity is fixed by the type, so this argument is ignored.
-    fn with_capacity(_capacity: usize) -> Self {
-        IndexMap::default()
-    }
+    fn with_capacity(_capacity: usize) -> Self { IndexMap::default() }
 }
 
 impl<K: Eq + Hash, V, S: BuildHasher, const N: usize> CollectionCapacity for IndexMap<K, V, S, N> {
     type ReserveError = CapacityError;
 
-    fn capacity(&self) -> usize {
-        IndexMap::capacity(self)
-    }
+    fn capacity(&self) -> usize { IndexMap::capacity(self) }
 
     #[track_caller]
     fn reserve(&mut self, additional: usize) {
@@ -361,29 +295,19 @@ impl<K: Eq + Hash, V, S: BuildHasher, const N: usize> CollectionMap for IndexMap
     type Key = K;
     type Value = V;
 
-    fn contains_key(&self, key: &Self::Key) -> bool {
-        IndexMap::contains_key(self, key)
-    }
+    fn contains_key(&self, key: &Self::Key) -> bool { IndexMap::contains_key(self, key) }
 
-    fn get(&self, key: &Self::Key) -> Option<&Self::Value> {
-        IndexMap::get(self, key)
-    }
+    fn get(&self, key: &Self::Key) -> Option<&Self::Value> { IndexMap::get(self, key) }
 
     fn get_mut(&mut self, key: &Self::Key) -> Option<&mut Self::Value> {
         IndexMap::get_mut(self, key)
     }
 
-    fn iter(&self) -> impl Iterator<Item = (&Self::Key, &Self::Value)> {
-        IndexMap::iter(self)
-    }
+    fn iter(&self) -> impl Iterator<Item = (&Self::Key, &Self::Value)> { IndexMap::iter(self) }
 
-    fn keys(&self) -> impl Iterator<Item = &Self::Key> {
-        IndexMap::keys(self)
-    }
+    fn keys(&self) -> impl Iterator<Item = &Self::Key> { IndexMap::keys(self) }
 
-    fn values(&self) -> impl Iterator<Item = &Self::Value> {
-        IndexMap::values(self)
-    }
+    fn values(&self) -> impl Iterator<Item = &Self::Value> { IndexMap::values(self) }
 
     fn iter_mut(&mut self) -> impl Iterator<Item = (&Self::Key, &mut Self::Value)> {
         IndexMap::iter_mut(self)
@@ -402,12 +326,10 @@ impl<K: Eq + Hash, V, S: BuildHasher, const N: usize> CollectionMap for IndexMap
     }
 
     fn remove(&mut self, key: &Self::Key) -> Option<Self::Value> {
-        IndexMap::remove(self, key)
+        IndexMap::shift_remove(self, key)
     }
 
-    fn retain(&mut self, f: impl FnMut(&K, &mut V) -> bool) {
-        IndexMap::retain(self, f)
-    }
+    fn retain(&mut self, f: impl FnMut(&K, &mut V) -> bool) { IndexMap::retain(self, f) }
 }
 
 impl<K: Eq + Hash, V, S: BuildHasher, const N: usize> CollectionEntry for IndexMap<K, V, S, N> {
@@ -418,18 +340,14 @@ impl<K: Eq + Hash, V, S: BuildHasher, const N: usize> CollectionEntry for IndexM
         V: 'a,
         S: 'a;
 
-    fn entry(&mut self, key: Self::Key) -> Self::Entry<'_> {
-        IndexMap::entry(self, key)
-    }
+    fn entry(&mut self, key: Self::Key) -> Self::Entry<'_> { IndexMap::entry(self, key) }
 }
 
 impl<'a, K: Eq + Hash + 'a, V: 'a, const N: usize> MapEntry<'a> for index_map::Entry<'a, K, V, N> {
     type Key = K;
     type Value = V;
 
-    fn key(&self) -> &Self::Key {
-        index_map::Entry::key(self)
-    }
+    fn key(&self) -> &Self::Key { index_map::Entry::key(self) }
 
     #[track_caller]
     fn or_insert(self, default: Self::Value) -> &'a mut Self::Value {
@@ -449,9 +367,7 @@ impl<'a, K: Eq + Hash + 'a, V: 'a, const N: usize> MapEntry<'a> for index_map::E
 
     #[track_caller]
     fn or_default(self) -> &'a mut Self::Value
-    where
-        Self::Value: Default,
-    {
+    where Self::Value: Default {
         match index_map::Entry::or_default(self) {
             Ok(value) => value,
             Err(_) => capacity_exceeded(),
@@ -466,9 +382,7 @@ impl<'a, K: Eq + Hash + 'a, V: 'a, const N: usize> MapEntry<'a> for index_map::E
 impl<K: Eq, V, const N: usize> CollectionBase for LinearMap<K, V, N> {
     type Item = (K, V);
 
-    fn item_count(&self) -> usize {
-        LinearMap::len(self)
-    }
+    fn item_count(&self) -> usize { LinearMap::len(self) }
 
     #[track_caller]
     fn push(&mut self, elem: Self::Item) {
@@ -477,17 +391,13 @@ impl<K: Eq, V, const N: usize> CollectionBase for LinearMap<K, V, N> {
         }
     }
 
-    fn clear(&mut self) {
-        LinearMap::clear(self)
-    }
+    fn clear(&mut self) { LinearMap::clear(self) }
 }
 
 impl<K: Eq, V, const N: usize> CollectionCapacity for LinearMap<K, V, N> {
     type ReserveError = CapacityError;
 
-    fn capacity(&self) -> usize {
-        LinearMap::capacity(self)
-    }
+    fn capacity(&self) -> usize { LinearMap::capacity(self) }
 
     #[track_caller]
     fn reserve(&mut self, additional: usize) {
@@ -509,29 +419,19 @@ impl<K: Eq, V, const N: usize> CollectionMap for LinearMap<K, V, N> {
     type Key = K;
     type Value = V;
 
-    fn contains_key(&self, key: &Self::Key) -> bool {
-        LinearMap::contains_key(self, key)
-    }
+    fn contains_key(&self, key: &Self::Key) -> bool { LinearMap::contains_key(self, key) }
 
-    fn get(&self, key: &Self::Key) -> Option<&Self::Value> {
-        LinearMap::get(self, key)
-    }
+    fn get(&self, key: &Self::Key) -> Option<&Self::Value> { LinearMap::get(self, key) }
 
     fn get_mut(&mut self, key: &Self::Key) -> Option<&mut Self::Value> {
         LinearMap::get_mut(self, key)
     }
 
-    fn iter(&self) -> impl Iterator<Item = (&Self::Key, &Self::Value)> {
-        LinearMap::iter(self)
-    }
+    fn iter(&self) -> impl Iterator<Item = (&Self::Key, &Self::Value)> { LinearMap::iter(self) }
 
-    fn keys(&self) -> impl Iterator<Item = &Self::Key> {
-        LinearMap::keys(self)
-    }
+    fn keys(&self) -> impl Iterator<Item = &Self::Key> { LinearMap::keys(self) }
 
-    fn values(&self) -> impl Iterator<Item = &Self::Value> {
-        LinearMap::values(self)
-    }
+    fn values(&self) -> impl Iterator<Item = &Self::Value> { LinearMap::values(self) }
 
     fn iter_mut(&mut self) -> impl Iterator<Item = (&Self::Key, &mut Self::Value)> {
         LinearMap::iter_mut(self)
@@ -549,11 +449,7 @@ impl<K: Eq, V, const N: usize> CollectionMap for LinearMap<K, V, N> {
         }
     }
 
-    fn remove(&mut self, key: &Self::Key) -> Option<Self::Value> {
-        LinearMap::remove(self, key)
-    }
+    fn remove(&mut self, key: &Self::Key) -> Option<Self::Value> { LinearMap::remove(self, key) }
 
-    fn retain(&mut self, f: impl FnMut(&K, &mut V) -> bool) {
-        LinearMap::retain(self, f)
-    }
+    fn retain(&mut self, f: impl FnMut(&K, &mut V) -> bool) { LinearMap::retain(self, f) }
 }

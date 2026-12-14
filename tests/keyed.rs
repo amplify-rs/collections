@@ -138,9 +138,7 @@ fn native_entry_operations_work_generically() {
         check_entry_api(CustomHashMap::<&'static str, usize>::default());
 
         let allocator = common::TestAlloc::default();
-        check_entry_api(HashMap::<&'static str, usize, _, _>::new_in(
-            allocator.clone(),
-        ));
+        check_entry_api(HashMap::<&'static str, usize, _, _>::new_in(allocator.clone()));
         assert!(allocator.allocations() > 0);
     }
 

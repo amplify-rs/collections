@@ -64,9 +64,7 @@ pub trait ByteArray<const LEN: usize>: Sized {
 
 impl<const LEN: usize> ByteArray<LEN> for [u8; LEN] {
     #[inline]
-    fn from_byte_array(val: impl Into<[u8; LEN]>) -> Self {
-        val.into()
-    }
+    fn from_byte_array(val: impl Into<[u8; LEN]>) -> Self { val.into() }
 
     #[inline]
     fn from_slice(slice: impl AsRef<[u8]>) -> Result<Self, FromSliceError> {
@@ -78,9 +76,7 @@ impl<const LEN: usize> ByteArray<LEN> for [u8; LEN] {
     }
 
     #[inline]
-    fn to_byte_array(&self) -> [u8; LEN] {
-        *self
-    }
+    fn to_byte_array(&self) -> [u8; LEN] { *self }
 }
 
 #[cfg(test)]
@@ -104,7 +100,5 @@ mod test {
 
     #[test]
     #[should_panic(expected = "slice length not matching type requirements")]
-    fn from_slice_checked_panics_on_mismatch() {
-        let _ = <[u8; 4]>::from_slice_checked([1, 2]);
-    }
+    fn from_slice_checked_panics_on_mismatch() { let _ = <[u8; 4]>::from_slice_checked([1, 2]); }
 }

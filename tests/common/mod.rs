@@ -12,9 +12,7 @@ pub struct TestAlloc(Arc<AtomicUsize>);
 impl TestAlloc {
     /// Returns the number of allocations served by this allocator and its
     /// clones.
-    pub fn allocations(&self) -> usize {
-        self.0.load(Ordering::Relaxed)
-    }
+    pub fn allocations(&self) -> usize { self.0.load(Ordering::Relaxed) }
 }
 
 // SAFETY: every block is allocated and freed by `Global`, and all clones share

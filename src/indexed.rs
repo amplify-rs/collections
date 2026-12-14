@@ -31,17 +31,11 @@ use super::{
 impl<T: Eq + Hash, S: BuildHasher> CollectionBase for IndexSet<T, S> {
     type Item = T;
 
-    fn item_count(&self) -> usize {
-        IndexSet::len(self)
-    }
+    fn item_count(&self) -> usize { IndexSet::len(self) }
 
-    fn push(&mut self, elem: Self::Item) {
-        IndexSet::insert(self, elem);
-    }
+    fn push(&mut self, elem: Self::Item) { IndexSet::insert(self, elem); }
 
-    fn clear(&mut self) {
-        IndexSet::clear(self)
-    }
+    fn clear(&mut self) { IndexSet::clear(self) }
 }
 
 impl<T: Eq + Hash, S: BuildHasher + Default> Collection for IndexSet<T, S> {
@@ -51,49 +45,29 @@ impl<T: Eq + Hash, S: BuildHasher + Default> Collection for IndexSet<T, S> {
 }
 
 impl<T: Eq + Hash, S: BuildHasher> CollectionSet for IndexSet<T, S> {
-    fn contains(&self, item: &Self::Item) -> bool {
-        IndexSet::contains(self, item)
-    }
+    fn contains(&self, item: &Self::Item) -> bool { IndexSet::contains(self, item) }
 
-    fn get(&self, item: &Self::Item) -> Option<&Self::Item> {
-        IndexSet::get(self, item)
-    }
+    fn get(&self, item: &Self::Item) -> Option<&Self::Item> { IndexSet::get(self, item) }
 
-    fn iter(&self) -> impl Iterator<Item = &Self::Item> {
-        IndexSet::iter(self)
-    }
+    fn iter(&self) -> impl Iterator<Item = &Self::Item> { IndexSet::iter(self) }
 
-    fn insert(&mut self, item: Self::Item) -> bool {
-        IndexSet::insert(self, item)
-    }
+    fn insert(&mut self, item: Self::Item) -> bool { IndexSet::insert(self, item) }
 
-    fn replace(&mut self, item: Self::Item) -> Option<Self::Item> {
-        IndexSet::replace(self, item)
-    }
+    fn replace(&mut self, item: Self::Item) -> Option<Self::Item> { IndexSet::replace(self, item) }
 
-    fn remove(&mut self, item: &Self::Item) -> bool {
-        IndexSet::shift_remove(self, item)
-    }
+    fn remove(&mut self, item: &Self::Item) -> bool { IndexSet::shift_remove(self, item) }
 
-    fn take(&mut self, item: &Self::Item) -> Option<Self::Item> {
-        IndexSet::shift_take(self, item)
-    }
+    fn take(&mut self, item: &Self::Item) -> Option<Self::Item> { IndexSet::shift_take(self, item) }
 
-    fn retain(&mut self, f: impl FnMut(&Self::Item) -> bool) {
-        IndexSet::retain(self, f)
-    }
+    fn retain(&mut self, f: impl FnMut(&Self::Item) -> bool) { IndexSet::retain(self, f) }
 }
 
 impl<T: Eq + Hash, S: BuildHasher> CollectionCapacity for IndexSet<T, S> {
     type ReserveError = indexmap::TryReserveError;
 
-    fn capacity(&self) -> usize {
-        IndexSet::capacity(self)
-    }
+    fn capacity(&self) -> usize { IndexSet::capacity(self) }
 
-    fn reserve(&mut self, additional: usize) {
-        IndexSet::reserve(self, additional)
-    }
+    fn reserve(&mut self, additional: usize) { IndexSet::reserve(self, additional) }
 
     fn try_reserve(&mut self, additional: usize) -> Result<(), Self::ReserveError> {
         IndexSet::try_reserve(self, additional)
@@ -103,17 +77,11 @@ impl<T: Eq + Hash, S: BuildHasher> CollectionCapacity for IndexSet<T, S> {
 impl<K: Eq + Hash, V, S: BuildHasher> CollectionBase for IndexMap<K, V, S> {
     type Item = (K, V);
 
-    fn item_count(&self) -> usize {
-        IndexMap::len(self)
-    }
+    fn item_count(&self) -> usize { IndexMap::len(self) }
 
-    fn push(&mut self, elem: Self::Item) {
-        IndexMap::insert(self, elem.0, elem.1);
-    }
+    fn push(&mut self, elem: Self::Item) { IndexMap::insert(self, elem.0, elem.1); }
 
-    fn clear(&mut self) {
-        IndexMap::clear(self)
-    }
+    fn clear(&mut self) { IndexMap::clear(self) }
 }
 
 impl<K: Eq + Hash, V, S: BuildHasher + Default> Collection for IndexMap<K, V, S> {
@@ -126,29 +94,19 @@ impl<K: Eq + Hash, V, S: BuildHasher> CollectionMap for IndexMap<K, V, S> {
     type Key = K;
     type Value = V;
 
-    fn contains_key(&self, key: &Self::Key) -> bool {
-        IndexMap::contains_key(self, key)
-    }
+    fn contains_key(&self, key: &Self::Key) -> bool { IndexMap::contains_key(self, key) }
 
-    fn get(&self, key: &Self::Key) -> Option<&Self::Value> {
-        IndexMap::get(self, key)
-    }
+    fn get(&self, key: &Self::Key) -> Option<&Self::Value> { IndexMap::get(self, key) }
 
     fn get_mut(&mut self, key: &Self::Key) -> Option<&mut Self::Value> {
         IndexMap::get_mut(self, key)
     }
 
-    fn iter(&self) -> impl Iterator<Item = (&Self::Key, &Self::Value)> {
-        IndexMap::iter(self)
-    }
+    fn iter(&self) -> impl Iterator<Item = (&Self::Key, &Self::Value)> { IndexMap::iter(self) }
 
-    fn keys(&self) -> impl Iterator<Item = &Self::Key> {
-        IndexMap::keys(self)
-    }
+    fn keys(&self) -> impl Iterator<Item = &Self::Key> { IndexMap::keys(self) }
 
-    fn values(&self) -> impl Iterator<Item = &Self::Value> {
-        IndexMap::values(self)
-    }
+    fn values(&self) -> impl Iterator<Item = &Self::Value> { IndexMap::values(self) }
 
     fn iter_mut(&mut self) -> impl Iterator<Item = (&Self::Key, &mut Self::Value)> {
         IndexMap::iter_mut(self)
@@ -166,21 +124,15 @@ impl<K: Eq + Hash, V, S: BuildHasher> CollectionMap for IndexMap<K, V, S> {
         IndexMap::shift_remove(self, key)
     }
 
-    fn retain(&mut self, f: impl FnMut(&K, &mut V) -> bool) {
-        IndexMap::retain(self, f)
-    }
+    fn retain(&mut self, f: impl FnMut(&K, &mut V) -> bool) { IndexMap::retain(self, f) }
 }
 
 impl<K: Eq + Hash, V, S: BuildHasher> CollectionCapacity for IndexMap<K, V, S> {
     type ReserveError = indexmap::TryReserveError;
 
-    fn capacity(&self) -> usize {
-        IndexMap::capacity(self)
-    }
+    fn capacity(&self) -> usize { IndexMap::capacity(self) }
 
-    fn reserve(&mut self, additional: usize) {
-        IndexMap::reserve(self, additional)
-    }
+    fn reserve(&mut self, additional: usize) { IndexMap::reserve(self, additional) }
 
     fn try_reserve(&mut self, additional: usize) -> Result<(), Self::ReserveError> {
         IndexMap::try_reserve(self, additional)
@@ -195,18 +147,14 @@ impl<K: Eq + Hash, V, S: BuildHasher> CollectionEntry for IndexMap<K, V, S> {
         V: 'a,
         S: 'a;
 
-    fn entry(&mut self, key: Self::Key) -> Self::Entry<'_> {
-        IndexMap::entry(self, key)
-    }
+    fn entry(&mut self, key: Self::Key) -> Self::Entry<'_> { IndexMap::entry(self, key) }
 }
 
 impl<'a, K: 'a, V: 'a> MapEntry<'a> for map::Entry<'a, K, V> {
     type Key = K;
     type Value = V;
 
-    fn key(&self) -> &Self::Key {
-        map::Entry::key(self)
-    }
+    fn key(&self) -> &Self::Key { map::Entry::key(self) }
 
     fn or_insert(self, default: Self::Value) -> &'a mut Self::Value {
         map::Entry::or_insert(self, default)
@@ -217,9 +165,7 @@ impl<'a, K: 'a, V: 'a> MapEntry<'a> for map::Entry<'a, K, V> {
     }
 
     fn or_default(self) -> &'a mut Self::Value
-    where
-        Self::Value: Default,
-    {
+    where Self::Value: Default {
         map::Entry::or_default(self)
     }
 

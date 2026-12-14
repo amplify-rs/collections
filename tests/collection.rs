@@ -15,9 +15,7 @@ use collections::{Collection, CollectionBase, CollectionBytes};
 use common::TestAlloc;
 
 fn check_collection<C: Collection>(items: &[C::Item])
-where
-    C::Item: Clone,
-{
+where C::Item: Clone {
     assert!(!items.is_empty());
 
     let mut collection = C::default();
@@ -72,10 +70,7 @@ fn collection_implementations_follow_the_common_contract() {
     {
         use ascii::{AsciiChar, AsciiString};
 
-        let items = [
-            AsciiChar::from_ascii(b'a').unwrap(),
-            AsciiChar::from_ascii(b'b').unwrap(),
-        ];
+        let items = [AsciiChar::from_ascii(b'a').unwrap(), AsciiChar::from_ascii(b'b').unwrap()];
         check_collection::<AsciiString>(&items);
     }
 
@@ -128,9 +123,7 @@ fn collection_edge_cases_match_the_contract() {
 }
 
 fn check_bytes<C: CollectionBytes>(mut collection: C, items: &[C::Item], total: usize)
-where
-    C::Item: Clone,
-{
+where C::Item: Clone {
     assert_eq!(collection.byte_len(), 0);
 
     let mut expected = 0;
@@ -152,20 +145,13 @@ fn byte_collections_report_bytes_and_item_byte_lengths() {
     check_bytes(Vec::<u8>::new(), &[1, 2], 2);
     check_bytes(Vec::<u8, Global>::new_in(Global), &[1, 2], 2);
     check_bytes(Vec::<u8, System>::new_in(System), &[1, 2], 2);
-    check_bytes(
-        Vec::<u8, TestAlloc>::new_in(TestAlloc::default()),
-        &[1, 2],
-        2,
-    );
+    check_bytes(Vec::<u8, TestAlloc>::new_in(TestAlloc::default()), &[1, 2], 2);
 
     #[cfg(feature = "ascii")]
     {
         use ascii::{AsciiChar, AsciiString};
 
-        let items = [
-            AsciiChar::from_ascii(b'a').unwrap(),
-            AsciiChar::from_ascii(b'b').unwrap(),
-        ];
+        let items = [AsciiChar::from_ascii(b'a').unwrap(), AsciiChar::from_ascii(b'b').unwrap()];
         check_bytes(AsciiString::new(), &items, 2);
     }
 }
@@ -216,18 +202,12 @@ fn item_and_byte_limits_use_their_named_units() {
     assert_eq!(push_with_item_limit(&mut string, 'é', 2), Ok(()));
     assert_eq!(push_with_item_limit(&mut string, 'x', 2), Err('x'));
     assert_eq!(string, "aé");
-    assert_eq!(
-        (string.len(), string.item_count(), string.byte_len()),
-        (3, 2, 3)
-    );
+    assert_eq!((string.len(), string.item_count(), string.byte_len()), (3, 2, 3));
 
     let mut bytes = Vec::new();
     assert_eq!(push_with_byte_limit(&mut bytes, 1u8, 1), Ok(()));
     assert_eq!(push_with_byte_limit(&mut bytes, 2u8, 1), Err(2));
-    assert_eq!(
-        (bytes.len(), bytes.item_count(), bytes.byte_len()),
-        (1, 1, 1)
-    );
+    assert_eq!((bytes.len(), bytes.item_count(), bytes.byte_len()), (1, 1, 1));
 
     let mut words = Vec::new();
     assert_eq!(push_with_item_limit(&mut words, 7u32, 1), Ok(()));

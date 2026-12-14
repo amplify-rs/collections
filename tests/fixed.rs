@@ -14,9 +14,7 @@ use collections::{
 
 /// Checks an empty collection which has room for exactly `items.len()` items.
 fn check_fixed<C: CollectionCapacity>(mut collection: C, items: &[C::Item], extra: C::Item)
-where
-    C::Item: Clone + Debug + PartialEq,
-{
+where C::Item: Clone + Debug + PartialEq {
     let capacity = collection.capacity();
     assert_eq!(capacity, items.len());
     assert!(collection.is_empty());
@@ -57,22 +55,12 @@ fn fixed_capacity_collections_follow_the_base_and_capacity_contracts() {
     check_fixed(BinaryHeap::<u8, Max, 4>::new(), &[1, 2, 3, 4], 5);
     check_fixed(BinaryHeap::<u8, Min, 4>::new(), &[1, 2, 3, 4], 5);
     check_fixed(FnvIndexSet::<u8, 4>::new(), &[1, 2, 3, 4], 5);
-    check_fixed(
-        FnvIndexMap::<u8, u8, 4>::new(),
-        &[(1, 10), (2, 20), (3, 30), (4, 40)],
-        (5, 50),
-    );
-    check_fixed(
-        LinearMap::<u8, u8, 4>::new(),
-        &[(1, 10), (2, 20), (3, 30), (4, 40)],
-        (5, 50),
-    );
+    check_fixed(FnvIndexMap::<u8, u8, 4>::new(), &[(1, 10), (2, 20), (3, 30), (4, 40)], (5, 50));
+    check_fixed(LinearMap::<u8, u8, 4>::new(), &[(1, 10), (2, 20), (3, 30), (4, 40)], (5, 50));
 }
 
 fn check_collection<C: Collection + CollectionCapacity>(items: &[C::Item], capacity: usize)
-where
-    C::Item: Clone,
-{
+where C::Item: Clone {
     assert!(!items.is_empty());
     assert!(C::default().is_empty());
 
@@ -147,6 +135,17 @@ fn fixed_capacity_maps_follow_the_keyed_contract() {
     check_map(LinearMap::<u8, u32, 4>::new());
 }
 
+#[test]
+fn indexmap_removal_preserves_the_order_of_remaining_entries() {
+    let mut map = FnvIndexMap::<u8, u8, 4>::new();
+    CollectionMap::insert(&mut map, 1, 10);
+    CollectionMap::insert(&mut map, 2, 20);
+    CollectionMap::insert(&mut map, 3, 30);
+
+    assert_eq!(CollectionMap::remove(&mut map, &2), Some(20));
+    assert_eq!(map.keys().copied().collect::<Vec<_>>(), [1, 3]);
+}
+
 fn check_entry_api<M: CollectionEntry<Key = &'static str, Value = usize>>(mut map: M) {
     for word in ["map", "entry", "map"] {
         *map.entry(word).or_insert(0) += 1;
@@ -180,9 +179,7 @@ fn fixed_capacity_entry_operations_work_generically() {
 }
 
 fn check_bytes<C: CollectionBytes>(mut collection: C, items: &[C::Item], total: usize)
-where
-    C::Item: Clone,
-{
+where C::Item: Clone {
     assert_eq!(collection.byte_len(), 0);
 
     let mut expected = 0;
@@ -244,10 +241,7 @@ fn fixed_string_counts_chars_and_bytes_separately() {
     assert_eq!(push_with_item_limit(&mut string, 'é', 2), Ok(()));
     assert_eq!(push_with_item_limit(&mut string, 'x', 2), Err('x'));
     assert_eq!(string.as_str(), "aé");
-    assert_eq!(
-        (string.len(), string.item_count(), string.byte_len()),
-        (3, 2, 3)
-    );
+    assert_eq!((string.len(), string.item_count(), string.byte_len()), (3, 2, 3));
 
     let mut string = FixedString::<4>::new();
     CollectionBase::push(&mut string, '🦀');
