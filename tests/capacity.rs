@@ -25,6 +25,14 @@ fn capacity_implementations_follow_the_common_contract() {
     check_capacity(VecDeque::<u8>::new(), 1);
     check_capacity(BinaryHeap::<u8>::new(), 1);
 
+    #[cfg(feature = "ascii")]
+    {
+        use collections::ascii::{AsciiChar, AsciiString, HexLower};
+
+        check_capacity(AsciiString::new(), AsciiChar::a);
+        check_capacity(AsciiString::<HexLower>::new(), HexLower::a);
+    }
+
     #[cfg(feature = "std")]
     {
         use std::collections::{HashMap, HashSet};

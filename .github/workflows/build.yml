@@ -77,14 +77,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # The `ascii` crate needs `alloc::sync::Arc`, which is not available
-          # on the targets without atomic compare-and-swap.
           - target: thumbv6m-none-eabi
-            optional: indexmap,hashbrown
+            optional: ascii,indexmap,hashbrown
           - target: thumbv7em-none-eabi
             optional: ascii,indexmap,hashbrown
           - target: riscv32imc-unknown-none-elf
-            optional: indexmap,hashbrown
+            optional: ascii,indexmap,hashbrown
           - target: wasm32-unknown-unknown
             optional: ascii,indexmap,hashbrown
     steps:
@@ -97,6 +95,8 @@ jobs:
         run: cargo check --locked --target ${{ matrix.target }} --no-default-features
       - name: Fixed-capacity collections
         run: cargo check --locked --target ${{ matrix.target }} --no-default-features --features heapless
+      - name: ASCII without `alloc`
+        run: cargo check --locked --target ${{ matrix.target }} --no-default-features --features ascii
       - name: Collections of `alloc`
         run: cargo check --locked --target ${{ matrix.target }} --no-default-features --features alloc
       - name: Optional families

@@ -118,6 +118,11 @@ fn main() -> ! {
     // Fixed-capacity collections work next to the heap ones.
     let mut fixed = collections::heapless::Vec::<u8, 8>::new();
     assert_eq!(fill(&mut fixed, 32), 8);
+    assert_eq!(Vec::<u8>::try_from(fixed).unwrap().len(), 8);
+
+    let mut ascii = collections::ascii::AsciiString::new();
+    assert_eq!(CollectionCapacity::try_push(&mut ascii, collections::ascii::AsciiChar::A), Ok(()));
+    assert_eq!((ascii.item_count(), ascii.byte_len()), (1, 1));
 
     hprintln!("collections: bare-metal heap contract OK");
     debug::exit(debug::EXIT_SUCCESS);

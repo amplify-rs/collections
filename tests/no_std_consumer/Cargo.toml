@@ -7,3 +7,6 @@ edition = "2024"
 collections = { package = "collections-traits", path = "../..", default-features = false, features = ["std"] }
 
 [workspace]
+
+[patch.crates-io]
+amplify_ascii = { path = "../../../amplify-str/ascii" }

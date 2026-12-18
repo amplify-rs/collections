@@ -131,17 +131,17 @@ allocator; add the `alloc` feature to get the implementations for `Vec`,
 | Feature     | Default | Implies | Description                                                                                          |
 |-------------|:-------:|---------|------------------------------------------------------------------------------------------------------|
 | `std`       |   yes   | `alloc` | Uses the standard library: adds implementations for `HashMap` and `HashSet`, and `map!`/`set!` macros. |
-| `alloc`     |   yes   |         | Implements the traits for the collections of the `alloc` crate and adds the `alloc` macros.           |
-| `ascii`     |   no    | `alloc` | Adds the [`ascii`] dependency and implements the traits for `AsciiString`.                            |
+| `alloc`     |   yes   |         | Implements the traits for the collections of the `alloc` crate, adds the `alloc` macros, and enables `alloc` support in `ascii` and `heapless` when enabled. |
+| `ascii`     |   no    |         | Adds the [`amplify_ascii`] dependency (re-exported as `ascii`); with `alloc`, implements the traits for `AsciiString<C, C>`. |
 | `indexmap`  |   no    | `alloc` | Adds the [`indexmap`] dependency and implements the traits for `IndexMap` and `IndexSet`.             |
 | `hashbrown` |   no    | `alloc` | Adds [`hashbrown`] support for allocator-aware hash maps and sets using `core::alloc::Allocator`.     |
 | `heapless`  |   no    |         | Adds the [`heapless`] dependency and implements the traits for its fixed-capacity collections.       |
 | `all`       |   no    | all of them | Shortcut for `std` + `ascii` + `hashbrown` + `heapless` + `indexmap`.                            |
 
 The `alloc` feature is on by default only because `std` implies it. Without
-`alloc` the crate does not link the `alloc` crate, so the traits and the
-`heapless` implementations can be used in programs which have no global
-allocator.
+`alloc` the crate does not link the `alloc` crate, so the traits, the `ascii`
+re-export, and the `heapless` implementations can be used in programs which
+have no global allocator.
 
 When optional dependencies are enabled, they are re-exported as
 `collections::ascii`, `collections::hashbrown`, `collections::heapless` and
@@ -621,7 +621,7 @@ assert_eq!(stock, BTreeMap::from([("apples", 15), ("pears", 0), ("plums", 1)]));
 | `hashbrown::HashMap<K, V, S, A>`  | `hashbrown` | `(K, V)`    | yes  |          | default `A` | yes   | yes      |     | yes | yes   |
 | `IndexSet<T, S>`                  | `indexmap`  | `T`         | yes  |          | yes         |       | yes      | yes |     |       |
 | `IndexMap<K, V, S>`               | `indexmap`  | `(K, V)`    | yes  |          | yes         |       | yes      |     | yes | yes   |
-| `AsciiString`                     | `ascii`     | `AsciiChar` | yes  | yes      | yes         |       |          |     |     |       |
+| `AsciiString<C, C>`               | `ascii` + `alloc` | `C`   | yes  | yes      | yes         |       | yes      |     |     |       |
 | `heapless::Vec<T, N>`             | `heapless`  | `T`         | yes  | `T = u8` | yes         |       | yes      |     |     |       |
 | `heapless::String<N>`             | `heapless`  | `char`      | yes  | yes      |             |       | yes      |     |     |       |
 | `heapless::Deque<T, N>`           | `heapless`  | `T`         | yes  |          |             |       | yes      |     |     |       |
@@ -766,8 +766,8 @@ defined by the features, that is by the `alloc` crate and the dependencies:
 | Linux, macOS, Windows (x86-64 and ARM64)    | yes    | yes        | yes     | yes        | yes         | yes     | yes   | running the tests               |
 | `wasm32-unknown-unknown`                    | yes    | yes        | yes     | yes        | yes         | yes     | yes   | running the contract under Node |
 | `thumbv7m-none-eabi`, `thumbv7em-none-eabi` | yes    | yes        | yes     | yes        | yes         | yes     |       | linking and running firmware    |
-| `thumbv6m-none-eabi`                        | yes    | yes        | yes     | yes        | yes         | no      |       | type checking                   |
-| `riscv32imc-unknown-none-elf`               | yes    | yes        | yes     | yes        | yes         | no      |       | type checking                   |
+| `thumbv6m-none-eabi`                        | yes    | yes        | yes     | yes        | yes         | yes     |       | type checking                   |
+| `riscv32imc-unknown-none-elf`               | yes    | yes        | yes     | yes        | yes         | yes     |       | type checking                   |
 
 - Without the `alloc` feature the crate needs no heap and no global allocator.
   The fixture in `tests/embedded` is firmware for a Cortex-M3: its `noheap`
@@ -778,9 +778,6 @@ defined by the features, that is by the `alloc` crate and the dependencies:
 - With the `alloc` feature a `no_std` program has to provide a global
   allocator. A small heap can be exhausted, so use `try_reserve` and
   `try_push` there to handle the failure instead of aborting.
-- The `ascii` crate needs `alloc::sync::Arc`, which does not exist on the
-  targets without atomic compare-and-swap, like `thumbv6m-none-eabi` and
-  `riscv32imc-unknown-none-elf`. The other features build there.
 - The fixture in `tests/wasm_consumer` is a WebAssembly module without imports.
   CI executes its checks of the `std`, hashbrown, indexmap and `heapless`
   implementations with Node, and verifies that a failing check is detected.
@@ -883,7 +880,7 @@ crate and how to report it.
 - `CollectionAlloc` is implemented for `Vec` and the hashbrown collections
   only: the allocator-aware constructors of the other standard collections
   are not stable yet.
-- `BTreeSet`, `BTreeMap`, `LinkedList` and `AsciiString` do not implement
+- `BTreeSet`, `BTreeMap` and `LinkedList` do not implement
   `CollectionCapacity`, so there is no fallible insertion for them.
 - With `indexmap` and without `std`, the dependency has no default hasher type;
   specify the hasher parameter explicitly. It must implement `BuildHasher + Default`.
@@ -910,13 +907,14 @@ src/
 ├── btrees.rs       `BTreeSet` and `BTreeMap` (`alloc`)
 ├── hashed.rs       `HashSet` and `HashMap` (`std`)
 ├── hashbrowns.rs   `hashbrown::HashSet` and `hashbrown::HashMap` (`hashbrown`)
-├── asciistr.rs     `AsciiString` (`ascii`)
+├── asciistr.rs     `AsciiString` (`ascii` + `alloc`)
 ├── indexed.rs      `IndexSet` and `IndexMap` (`indexmap`)
 ├── fixed.rs        fixed-capacity collections (`heapless`)
 └── macros.rs       collection construction macros (`alloc`)
 
 tests/
 ├── alloc.rs        allocator-aware collection behavior
+├── ascii.rs        `ascii` re-export with and without `alloc`
 ├── capacity.rs     capacity control and fallible insertion
 ├── collection.rs   `Collection` implementations, item and byte lengths
 ├── fixed.rs        fixed-capacity collections
@@ -993,7 +991,8 @@ Security vulnerabilities should be reported privately, as described in
 The library is distributed under the [Apache 2.0 license](./LICENSE).
 
 [`amplify`]: https://github.com/rust-amplify/rust-amplify
-[`ascii`]: https://crates.io/crates/ascii
+[`amplify_ascii`]: https://crates.io/crates/amplify_ascii
+[`ascii`]: https://crates.io/crates/amplify_ascii
 [`hashbrown`]: https://crates.io/crates/hashbrown
 [`heapless`]: https://crates.io/crates/heapless
 [`indexmap`]: https://crates.io/crates/indexmap

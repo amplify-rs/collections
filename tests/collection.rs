@@ -68,10 +68,11 @@ fn collection_implementations_follow_the_common_contract() {
 
     #[cfg(feature = "ascii")]
     {
-        use ascii::{AsciiChar, AsciiString};
+        use collections::ascii::{AsciiChar, AsciiString, HexLower};
 
-        let items = [AsciiChar::from_ascii(b'a').unwrap(), AsciiChar::from_ascii(b'b').unwrap()];
+        let items = [AsciiChar::a, AsciiChar::b];
         check_collection::<AsciiString>(&items);
+        check_collection::<AsciiString<HexLower>>(&[HexLower::a, HexLower::f]);
     }
 
     #[cfg(feature = "indexmap")]
@@ -149,10 +150,11 @@ fn byte_collections_report_bytes_and_item_byte_lengths() {
 
     #[cfg(feature = "ascii")]
     {
-        use ascii::{AsciiChar, AsciiString};
+        use collections::ascii::{AsciiChar, AsciiString, HexLower};
 
-        let items = [AsciiChar::from_ascii(b'a').unwrap(), AsciiChar::from_ascii(b'b').unwrap()];
+        let items = [AsciiChar::a, AsciiChar::b];
         check_bytes(AsciiString::new(), &items, 2);
+        check_bytes(AsciiString::<HexLower>::new(), &[HexLower::a, HexLower::f], 2);
     }
 }
 

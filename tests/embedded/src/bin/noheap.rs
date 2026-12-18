@@ -4,6 +4,7 @@
 #![no_std]
 #![no_main]
 
+use collections::ascii::{AsciiStr, HexLower, astr};
 use collections::heapless::binary_heap::Max;
 use collections::heapless::index_map::FnvIndexMap;
 use collections::heapless::index_set::FnvIndexSet;
@@ -78,6 +79,9 @@ fn main() -> ! {
     assert_eq!(CollectionMap::get(&linear, &4), Some(&16));
     assert_eq!(linear.try_push((5, 25)), Err((5, 25)));
     assert_eq!(linear.try_push((4, 0)), Ok(()));
+
+    const HEX: AsciiStr<'static, HexLower> = astr!("deadbeef", HexLower);
+    assert_eq!(HEX.as_str(), "deadbeef");
 
     hprintln!("collections: no-heap contract OK");
     debug::exit(debug::EXIT_SUCCESS);

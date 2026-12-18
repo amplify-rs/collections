@@ -409,3 +409,13 @@ fn one_generic_function_fills_heap_and_fixed_capacity_collections() {
         assert_eq!(fill(&mut std::collections::VecDeque::new(), 10), 10);
     }
 }
+
+#[cfg(feature = "alloc")]
+#[test]
+fn alloc_feature_activates_heapless_vec_alloc_conversions() {
+    let fixed = FixedVec::<u8, 4>::try_from(vec![1u8, 2, 3]).unwrap();
+    assert_eq!(fixed.as_slice(), [1, 2, 3]);
+
+    let owned = Vec::<u8>::try_from(fixed).unwrap();
+    assert_eq!(owned, [1, 2, 3]);
+}

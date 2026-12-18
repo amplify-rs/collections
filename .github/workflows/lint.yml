@@ -41,6 +41,8 @@ jobs:
         run: cargo clippy --workspace --locked --no-default-features --all-targets -- -D warnings
       - name: Clippy with `alloc` only
         run: cargo clippy --workspace --locked --no-default-features --features alloc --all-targets -- -D warnings
+      - name: Clippy with `ascii` only
+        run: cargo clippy --workspace --locked --no-default-features --features ascii --all-targets -- -D warnings
       - name: Clippy with `heapless` only
         run: cargo clippy --workspace --locked --no-default-features --features heapless --all-targets -- -D warnings
   doc:

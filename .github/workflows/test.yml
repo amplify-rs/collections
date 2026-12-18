@@ -47,6 +47,8 @@ jobs:
         run: cargo test --workspace --locked --no-default-features --no-fail-fast
       - name: Tests with `alloc` only
         run: cargo test --workspace --locked --no-default-features --features alloc --no-fail-fast
+      - name: Tests with `ascii` only
+        run: cargo test --workspace --locked --no-default-features --features ascii --no-fail-fast
       - name: Tests with `heapless` only
         run: cargo test --workspace --locked --no-default-features --features heapless --no-fail-fast
       - name: All feature tests

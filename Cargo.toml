@@ -17,10 +17,10 @@ include = ["Cargo.toml", "README.md", "CHANGELOG.md", "LICENSE", "SECURITY.md", 
 name = "collections"
 
 [dependencies]
-ascii = { version = "1.1.0", default-features = false, optional = true }
+amplify_ascii = { version = "0.2.0", default-features = false, optional = true }
 indexmap = { version = "2.14.2", default-features = false, optional = true }
 # Keep allocator-api2 on hashbrown's 0.2 line; `nightly` re-exports core::alloc.
-allocator-api2 = { version = "0.2.9", default-features = false, features = ["alloc", "nightly"], optional = true }
+allocator-api2 = { version = "0.2.9", default-features = false, features = ["nightly"], optional = true }
 hashbrown = { version = "0.17.1", default-features = false, features = ["default-hasher", "allocator-api2"], optional = true }
 heapless = { version = "0.9.4", default-features = false, optional = true }
 
@@ -28,10 +28,10 @@ heapless = { version = "0.9.4", default-features = false, optional = true }
 default = ["std"]
 all = ["std", "ascii", "indexmap", "hashbrown", "heapless"]
 
-std = ["alloc", "ascii?/std", "indexmap?/std"]
-alloc = []
+std = ["alloc", "amplify_ascii?/std", "indexmap?/std", "allocator-api2?/std"]
+alloc = ["amplify_ascii?/alloc", "heapless?/alloc", "allocator-api2?/alloc"]
 
-ascii = ["dep:ascii", "ascii/alloc", "alloc"]
+ascii = ["dep:amplify_ascii"]
 indexmap = ["dep:indexmap", "alloc"]
 hashbrown = ["dep:allocator-api2", "dep:hashbrown", "alloc"]
 heapless = ["dep:heapless"]

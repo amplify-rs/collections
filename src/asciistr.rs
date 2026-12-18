@@ -19,15 +19,19 @@
 // License for the specific language governing permissions and limitations under
 // the License.
 
-use ascii::{AsciiChar, AsciiString};
+use alloc::collections::TryReserveError;
 
-use super::{Collection, CollectionBase, CollectionBytes};
+use super::{Collection, CollectionBase, CollectionBytes, CollectionCapacity};
+use crate::ascii::{AsciiCharset, AsciiString};
 
-impl CollectionBase for AsciiString {
-    type Item = AsciiChar;
+impl<C: AsciiCharset> CollectionBase for AsciiString<C, C> {
+    type Item = C;
 
     #[inline]
     fn item_count(&self) -> usize { AsciiString::len(self) }
+
+    #[inline]
+    fn is_empty(&self) -> bool { AsciiString::is_empty(self) }
 
     #[inline]
     fn push(&mut self, elem: Self::Item) { AsciiString::push(self, elem) }
@@ -36,7 +40,7 @@ impl CollectionBase for AsciiString {
     fn clear(&mut self) { AsciiString::clear(self) }
 }
 
-impl CollectionBytes for AsciiString {
+impl<C: AsciiCharset> CollectionBytes for AsciiString<C, C> {
     #[inline]
     fn byte_len(&self) -> usize { AsciiString::len(self) }
 
@@ -44,7 +48,22 @@ impl CollectionBytes for AsciiString {
     fn item_byte_len(_item: &Self::Item) -> usize { 1 }
 }
 
-impl Collection for AsciiString {
+impl<C: AsciiCharset> Collection for AsciiString<C, C> {
     #[inline]
     fn with_capacity(capacity: usize) -> Self { AsciiString::with_capacity(capacity) }
+}
+
+impl<C: AsciiCharset> CollectionCapacity for AsciiString<C, C> {
+    type ReserveError = TryReserveError;
+
+    #[inline]
+    fn capacity(&self) -> usize { AsciiString::capacity(self) }
+
+    #[inline]
+    fn reserve(&mut self, additional: usize) { AsciiString::reserve(self, additional) }
+
+    #[inline]
+    fn try_reserve(&mut self, additional: usize) -> Result<(), Self::ReserveError> {
+        AsciiString::try_reserve(self, additional)
+    }
 }

@@ -46,8 +46,8 @@
 pub extern crate alloc;
 
 #[cfg(feature = "ascii")]
-/// Re-export of the optional `ascii` dependency.
-pub extern crate ascii;
+/// Re-export of the optional `amplify_ascii` dependency.
+pub extern crate amplify_ascii as ascii;
 #[cfg(feature = "hashbrown")]
 /// Re-export of the optional `hashbrown` dependency.
 pub extern crate hashbrown;
@@ -70,7 +70,7 @@ mod heap;
 mod hashed;
 #[cfg(feature = "hashbrown")]
 mod hashbrowns;
-#[cfg(feature = "ascii")]
+#[cfg(all(feature = "ascii", feature = "alloc"))]
 mod asciistr;
 #[cfg(feature = "indexmap")]
 mod indexed;
