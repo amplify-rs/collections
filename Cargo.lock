@@ -11,8 +11,6 @@ checksum = "683d7910e743518b0e34f1186f92494becacb047c7b6bf616c96772180fef923"
 [[package]]
 name = "amplify_ascii"
 version = "0.3.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "68a5cf23b578c8e90124df9a4083366b1b4e222a2b11ae3dccb7ad3ffed1fcd5"
 dependencies = [
  "amplify_serde",
  "serde_core",
@@ -21,8 +19,6 @@ dependencies = [
 [[package]]
 name = "amplify_serde"
 version = "0.3.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f21b2e55c5c27f61799943253d87e86fb38b0b724f61e62d3f10a32e8a8e7925"
 dependencies = [
  "serde_core",
 ]
