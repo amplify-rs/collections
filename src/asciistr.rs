@@ -22,7 +22,7 @@
 use alloc::collections::TryReserveError;
 
 use super::{Collection, CollectionBase, CollectionBytes, CollectionCapacity};
-use crate::ascii::{AsciiCharset, AsciiString};
+use crate::ascii::{AsciiCharset, AsciiString, CowAscii};
 
 impl<C: AsciiCharset> CollectionBase for AsciiString<C, C> {
     type Item = C;
@@ -65,5 +65,54 @@ impl<C: AsciiCharset> CollectionCapacity for AsciiString<C, C> {
     #[inline]
     fn try_reserve(&mut self, additional: usize) -> Result<(), Self::ReserveError> {
         AsciiString::try_reserve(self, additional)
+    }
+}
+
+impl<C: AsciiCharset> CollectionBase for CowAscii<'_, C, C> {
+    type Item = C;
+
+    #[inline]
+    fn item_count(&self) -> usize { CowAscii::len(self) }
+
+    #[inline]
+    fn is_empty(&self) -> bool { CowAscii::is_empty(self) }
+
+    #[inline]
+    fn push(&mut self, elem: Self::Item) { CowAscii::push(self, elem) }
+
+    #[inline]
+    fn clear(&mut self) { CowAscii::clear(self) }
+}
+
+impl<C: AsciiCharset> CollectionBytes for CowAscii<'_, C, C> {
+    #[inline]
+    fn byte_len(&self) -> usize { CowAscii::len(self) }
+
+    #[inline]
+    fn item_byte_len(_item: &Self::Item) -> usize { 1 }
+}
+
+impl<C: AsciiCharset> Collection for CowAscii<'_, C, C> {
+    #[inline]
+    fn with_capacity(capacity: usize) -> Self { CowAscii::Owned(AsciiString::with_capacity(capacity)) }
+}
+
+impl<C: AsciiCharset> CollectionCapacity for CowAscii<'_, C, C> {
+    type ReserveError = TryReserveError;
+
+    #[inline]
+    fn capacity(&self) -> usize {
+        match self {
+            CowAscii::Borrowed(s) => s.len(),
+            CowAscii::Owned(s) => s.capacity(),
+        }
+    }
+
+    #[inline]
+    fn reserve(&mut self, additional: usize) { self.to_mut().reserve(additional) }
+
+    #[inline]
+    fn try_reserve(&mut self, additional: usize) -> Result<(), Self::ReserveError> {
+        CowAscii::try_reserve(self, additional)
     }
 }
